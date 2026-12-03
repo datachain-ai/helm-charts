@@ -214,7 +214,7 @@ valkey:
 
   # -- Extra valkey.conf directives appended to the ConfigMap
   valkeyConfig: |-
-    timeout 20
+    timeout 0
 
 postgres:
   # -- Postgres enabled
