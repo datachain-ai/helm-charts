@@ -1,6 +1,6 @@
 # studio
 
-![Version: 0.21.32](https://img.shields.io/badge/Version-0.21.32-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.257.0](https://img.shields.io/badge/AppVersion-v2.257.0-informational?style=flat-square)
+![Version: 0.21.33](https://img.shields.io/badge/Version-0.21.33-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.257.0](https://img.shields.io/badge/AppVersion-v2.257.0-informational?style=flat-square)
 
 A Helm chart for Kubernetes
 
@@ -218,6 +218,7 @@ A Helm chart for Kubernetes
 | studioWorker.strategy | object | `{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0}}` | Worker deployment strategy |
 | studioWorker.terminationGracePeriodSeconds | int | `150` | Worker termination grace period |
 | studioWorker.tolerations | list | `[]` | Worker tolerations |
+| valkey.deploymentStrategy | string | `"Recreate"` | Valkey deployment strategy; Recreate stops the old pod before starting its replacement |
 | valkey.enabled | bool | `true` | Valkey enabled |
 | valkey.fullnameOverride | string | `"studio-valkey"` | Valkey name override |
 | valkey.resources | object | `{"limits":{"cpu":"1000m","memory":"2Gi"},"requests":{"cpu":"200m","memory":"512Mi"}}` | Valkey resource requests and limits |
