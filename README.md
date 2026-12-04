@@ -129,6 +129,16 @@ global:
 ```
 
 
+## Upgrading to 0.21.33 and above
+
+Version 0.21.33 switches Valkey to the `Recreate` deployment strategy. If Helm upgrades your release with server-side apply (the Helm 4 default for new installs), it rejects this change on an existing Valkey Deployment. Patch the Deployment once before upgrading:
+
+```bash
+kubectl patch deployment studio-valkey --namespace studio -p '{"spec":{"strategy":{"type":"Recreate","rollingUpdate":null}}}'
+```
+
+After the patch, upgrading or rolling back to a chart older than 0.21.33 fails with a conflict on `.spec.strategy.type`.
+
 ## Upgrading to 0.60.x and above
 
 Version 0.60.0 fixes an issue with Ingress objects not getting cleaned up.  
