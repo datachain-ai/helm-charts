@@ -3,6 +3,35 @@ entries:
   studio:
   - apiVersion: v2
     appVersion: v2.257.0
+    created: "2026-12-04T05:19:01.957502336Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey.io/valkey-helm
+      version: 0.9.4
+    - alias: vector-agent
+      condition: vector-agent.enabled
+      name: vector
+      repository: https://helm.vector.dev
+      version: 0.58.0
+    - alias: vector-aggregator
+      condition: vector-aggregator.enabled
+      name: vector
+      repository: https://helm.vector.dev
+      version: 0.58.0
+    description: A Helm chart for Kubernetes
+    digest: 6c973d71fec1b5b33b72a1909ee9a9e655bc00ec41c879854b4b226bf6fdc3a7
+    icon: https://static.iterative.ai/logo/studio.svg
+    maintainers:
+    - email: support@iterative.ai
+      name: iterative
+    name: studio
+    type: application
+    urls:
+    - https://github.com/datachain-ai/helm-charts/releases/download/studio-0.21.32/studio-0.21.32.tgz
+    version: 0.21.32
+  - apiVersion: v2
+    appVersion: v2.257.0
     created: "2026-12-03T08:36:32.892865283Z"
     dependencies:
     - condition: valkey.enabled
@@ -18114,4 +18143,4 @@ entries:
     urls:
     - https://github.com/iterative/helm-charts/releases/download/studio-0.1.0/studio-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T08:36:32.893801111Z"
+generated: "2026-12-04T05:19:01.958476792Z"
