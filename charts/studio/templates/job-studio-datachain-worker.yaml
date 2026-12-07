@@ -48,12 +48,6 @@ spec:
               env:
                 - name: WATCHDOG_KEEPALIVE_FILE
                   value: "/tmp/watchdog-keepalive"
-                - name: DATACHAIN_CH_DSN
-                  valueFrom:
-                    secretKeyRef:
-                      name: studio
-                      key: DATACHAIN_CH_DSN
-                      optional: true
               envFrom:
                 - configMapRef:
                     name: studio
