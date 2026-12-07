@@ -46,23 +46,19 @@ spec:
               resources:
                 {{- toYaml (.Values.studioDatachainWorkerJobTemplate).resources | nindent 16 }}
               env:
-                - name: "NO_MIGRATE_DB"
-                  value: "1"
-                - name: "WAIT_FOR_MIGRATIONS"
-                  value: "0"
-                - name: "CELERY_WORKER_SINGLE_TASK_MODE"
-                  value: "True"
-                - name: "CELERY_WORKER_IDLE_TIMEOUT"
-                  value: {{ (.Values.studioDatachainWorkerJobTemplate).idleTimeout | quote }}
                 - name: WATCHDOG_KEEPALIVE_FILE
                   value: "/tmp/watchdog-keepalive"
+                - name: DATACHAIN_CH_DSN
+                  valueFrom:
+                    secretKeyRef:
+                      name: studio
+                      key: DATACHAIN_CH_DSN
+                      optional: true
               envFrom:
                 - configMapRef:
                     name: studio
                 - configMapRef:
                     name: {{ .Release.Name }}-datachain-worker
-                - secretRef:
-                    name: studio
                 {{- if .Values.global.envFromSecret }}
                 - secretRef:
                     name: {{ .Values.global.envFromSecret }}
