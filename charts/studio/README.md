@@ -1,6 +1,6 @@
 # studio
 
-![Version: 0.21.44](https://img.shields.io/badge/Version-0.21.44-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.260.1](https://img.shields.io/badge/AppVersion-v2.260.1-informational?style=flat-square)
+![Version: 0.21.46](https://img.shields.io/badge/Version-0.21.46-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v2.260.3](https://img.shields.io/badge/AppVersion-v2.260.3-informational?style=flat-square)
 
 A Helm chart for Kubernetes
 
